@@ -6,13 +6,12 @@ on:
   pull_request:
     branches: [ main, dev ]
   workflow_dispatch:
-  # Trigger when code is committed/pushed to an external dev repository
   repository_dispatch:
     types: [ dev-commit, run-accessibility-tests ]
 
 jobs:
   test:
-    name: Run Accessibility Tests
+    name: Unit + Live Accessibility Smoke & Report Pipeline
     timeout-minutes: 15
     runs-on: ubuntu-latest
 
@@ -29,13 +28,35 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
+      - name: Run Report, SARIF & Regression Diff Unit Tests
+        run: npm run test:unit
+
       - name: Install Playwright Chromium Browser
         run: npx playwright install --with-deps chromium
 
-      - name: Run Playwright Tests & Generate Reports
+      - name: Run Playwright Multi-Screen Accessibility Tests
         run: npx playwright test
 
-      - name: Upload Accessibility HTML & CSV Report
+      - name: Smoke Test CLI URL Scanner & Baseline Regression Diff
+        run: |
+          node -e "
+            const http = require('http');
+            const s = http.createServer((req, res) => {
+              res.writeHead(200, {'Content-Type':'text/html'});
+              res.end('<!doctype html><html lang=\"en\"><head><title>Smoke</title></head><body><main><h1>Smoke</h1><button>Go</button><img src=\"x.png\"></main></body></html>');
+            });
+            s.listen(4199, '127.0.0.1');
+            setTimeout(() => s.close(), 30000);
+          " &
+          sleep 1
+          node scan-url.js --url http://127.0.0.1:4199 --out /tmp/a11y-smoke
+          test -f /tmp/a11y-smoke/accessibility-report.html
+          test -f /tmp/a11y-smoke/accessibility-report.csv
+          test -f /tmp/a11y-smoke/accessibility-report.sarif
+          test -f /tmp/a11y-smoke/summary.json
+          node diff-reports.js --baseline /tmp/a11y-smoke/accessibility-report.sarif --current /tmp/a11y-smoke/accessibility-report.sarif --fail-on-regression
+
+      - name: Upload Accessibility HTML, CSV & SARIF Reports
         uses: actions/upload-artifact@v4
         if: always()
         with:
