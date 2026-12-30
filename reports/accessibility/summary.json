@@ -1,0 +1,22 @@
+{
+  "generatedAt": "2026-12-30T12:52:17.146Z",
+  "scansEvaluated": 3,
+  "scanNames": [
+    "Scan 1 (Main Page)",
+    "Scan 2 (Edit Modal)",
+    "Scan 3 (View Modal)"
+  ],
+  "complianceRate": 94,
+  "totalEvaluatedRules": 52,
+  "passedRules": 49,
+  "violatedRules": 3,
+  "totalUniqueFailingNodes": 13,
+  "totalRawViolationNodes": 16,
+  "deduplicatedNodesCount": 3,
+  "impactCounts": {
+    "critical": 1,
+    "serious": 2,
+    "moderate": 0,
+    "minor": 0
+  }
+}

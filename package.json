@@ -1,18 +1,29 @@
 {
-  "name": "acccessitesting",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "test-axe-core",
+  "version": "2.0.0",
+  "description": "Automated WCAG web accessibility audit suite using Playwright & axe-core with HTML, CSV, SARIF 2.1.0 reports, annotated screenshots, CLI URL scanning, and CI quality gates.",
+  "main": "generate-report.js",
   "scripts": {
     "test": "playwright test --headed --project=chromium",
     "test:ui": "playwright test --ui",
     "test:headed": "playwright test --headed --project=chromium",
     "test:chromium": "playwright test --project=chromium",
+    "test:unit": "node --test tests/report.unit.test.js",
     "test:report": "playwright show-report",
-    "report:a11y": "node generate-report.js"
+    "report:a11y": "node generate-report.js",
+    "report:gate": "node generate-report.js --fail-on=critical,serious",
+    "report:diff": "node diff-reports.js",
+    "scan": "node scan-url.js"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "axe-core",
+    "playwright",
+    "wcag",
+    "sarif"
+  ],
+  "author": "Solomon J",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {

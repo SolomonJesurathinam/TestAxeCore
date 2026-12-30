@@ -18,6 +18,8 @@ function generateAccessibilityReport(options = {}) {
   const reportsDir = options.reportsDir || path.join(process.cwd(), 'reports', 'accessibility');
   const outputHtmlFile = options.outputHtmlFile || path.join(reportsDir, 'accessibility-report.html');
   const outputCsvFile = options.outputCsvFile || path.join(reportsDir, 'accessibility-report.csv');
+  const outputSarifFile = options.outputSarifFile || path.join(reportsDir, 'accessibility-report.sarif');
+  const outputSummaryFile = options.outputSummaryFile || path.join(reportsDir, 'summary.json');
 
   if (!fs.existsSync(reportsDir)) {
     console.error(`Reports directory not found: ${reportsDir}`);
@@ -1411,7 +1413,153 @@ function generateAccessibilityReport(options = {}) {
 
   fs.writeFileSync(outputHtmlFile, html, 'utf-8');
   console.log(`\n🎉 Accessibility HTML report successfully generated at:\n${outputHtmlFile}\n`);
-  return { htmlFile: outputHtmlFile, csvFile: outputCsvFile };
+
+  // ==========================================
+  // 3. GENERATE SARIF 2.1.0 REPORT (GitHub Code Scanning Ready)
+  // ==========================================
+  const sarifLevel = (impact) => {
+    const imp = (impact || 'minor').toLowerCase();
+    if (imp === 'critical' || imp === 'serious') return 'error';
+    if (imp === 'moderate') return 'warning';
+    return 'note';
+  };
+
+  const sarifLog = {
+    version: '2.1.0',
+    $schema: 'https://json.schemastore.org/sarif-2.1.0.json',
+    runs: [
+      {
+        tool: {
+          driver: {
+            name: 'TestAxeCore (axe-core + Playwright)',
+            informationUri: 'https://github.com/SolomonJesurathinam/TestAxeCore',
+            rules: deduplicatedViolations.map((v) => ({
+              id: v.id,
+              name: v.id,
+              shortDescription: { text: v.help || v.id },
+              fullDescription: { text: v.description || v.help || '' },
+              helpUri: v.helpUrl || undefined,
+              properties: { tags: v.tags || [], impact: v.impact || 'minor' },
+            })),
+          },
+        },
+        results: deduplicatedViolations.flatMap((v) =>
+          v.nodes.map((node) => ({
+            ruleId: v.id,
+            level: sarifLevel(node.impact || v.impact),
+            message: {
+              text: `${v.help} — Target: ${node.targetString || 'unknown'}${node.failureSummary ? ` | ${node.failureSummary.replace(/\s+/g, ' ').trim()}` : ''}`,
+            },
+            locations: [
+              {
+                physicalLocation: {
+                  artifactLocation: {
+                    uri: (rawScans.find((s) => node.scans.includes(s.scanName))?.url || 'page').replace(/^https?:\/\//, ''),
+                  },
+                },
+                logicalLocations: [
+                  {
+                    fullyQualifiedName: node.targetString || v.id,
+                    kind: 'element',
+                  },
+                ],
+              },
+            ],
+            properties: {
+              impact: node.impact || v.impact,
+              scans: node.scans,
+              occurrences: node.occurrences,
+              screenshot: node.screenshot || null,
+            },
+          }))
+        ),
+      },
+    ],
+  };
+
+  fs.writeFileSync(outputSarifFile, JSON.stringify(sarifLog, null, 2), 'utf-8');
+  console.log(`🛡️ SARIF 2.1.0 report generated at:\n${outputSarifFile}`);
+
+  // ==========================================
+  // 4. GENERATE MACHINE-READABLE SUMMARY JSON
+  // ==========================================
+  const summary = {
+    generatedAt: new Date().toISOString(),
+    scansEvaluated: rawScans.length,
+    scanNames: allScanNames,
+    complianceRate,
+    totalEvaluatedRules,
+    passedRules: deduplicatedPasses.length,
+    violatedRules: deduplicatedViolations.length,
+    totalUniqueFailingNodes,
+    totalRawViolationNodes,
+    deduplicatedNodesCount,
+    impactCounts,
+  };
+  fs.writeFileSync(outputSummaryFile, JSON.stringify(summary, null, 2), 'utf-8');
+
+  return {
+    htmlFile: outputHtmlFile,
+    csvFile: outputCsvFile,
+    sarifFile: outputSarifFile,
+    summaryFile: outputSummaryFile,
+    summary,
+  };
+}
+
+/**
+ * Evaluates a CI/CD WCAG quality gate against the generated summary.
+ * @param {object} summary
+ * @param {{ failOn?: string[], maxViolations?: number | null }} gateOptions
+ */
+function evaluateQualityGate(summary, gateOptions = {}) {
+  const reasons = [];
+  if (!summary) return { passed: true, reasons };
+
+  const failOn = (gateOptions.failOn || [])
+    .map((s) => String(s).trim().toLowerCase())
+    .filter(Boolean);
+
+  for (const severity of failOn) {
+    const count = summary.impactCounts?.[severity] || 0;
+    if (count > 0) {
+      reasons.push(`Found ${count} '${severity}' violation rule(s) (threshold: 0)`);
+    }
+  }
+
+  if (
+    gateOptions.maxViolations !== undefined &&
+    gateOptions.maxViolations !== null &&
+    !Number.isNaN(Number(gateOptions.maxViolations))
+  ) {
+    const limit = Number(gateOptions.maxViolations);
+    if (summary.violatedRules > limit) {
+      reasons.push(`Total violated rules (${summary.violatedRules}) exceeded max threshold (${limit})`);
+    }
+  }
+
+  return { passed: reasons.length === 0, reasons };
+}
+
+function parseCliArgs(argv) {
+  const opts = { reportsDir: undefined, failOn: [], maxViolations: null };
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (arg.startsWith('--reports-dir=')) {
+      opts.reportsDir = arg.split('=')[1];
+    } else if (arg === '--reports-dir' && argv[i + 1]) {
+      opts.reportsDir = argv[++i];
+    } else if (arg.startsWith('--fail-on=')) {
+      opts.failOn = arg.split('=')[1].split(',').map((s) => s.trim()).filter(Boolean);
+    } else if (arg === '--fail-on' && argv[i + 1]) {
+      opts.failOn = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
+    } else if (arg.startsWith('--max-violations=')) {
+      opts.maxViolations = Number(arg.split('=')[1]);
+    } else if (arg === '--max-violations' && argv[i + 1]) {
+      opts.maxViolations = Number(argv[++i]);
+    }
+  }
+  return opts;
 }
 
 function escapeHtml(str) {
@@ -1424,10 +1572,19 @@ function escapeHtml(str) {
     .replace(/'/g, '&#039;');
 }
 
-module.exports = { generateAccessibilityReport };
+module.exports = { generateAccessibilityReport, evaluateQualityGate, parseCliArgs };
 
-// If run directly via CLI: node generate-report.js
+// If run directly via CLI: node generate-report.js [--fail-on=critical,serious] [--max-violations=0]
 if (require.main === module || (process.argv[1] && process.argv[1].endsWith('generate-report.js'))) {
-  generateAccessibilityReport();
+  const cli = parseCliArgs(process.argv.slice(2));
+  const result = generateAccessibilityReport({ reportsDir: cli.reportsDir });
+  if (result && (cli.failOn.length > 0 || cli.maxViolations !== null)) {
+    const gate = evaluateQualityGate(result.summary, cli);
+    if (!gate.passed) {
+      console.error('❌ Accessibility Quality Gate FAILED:\n  - ' + gate.reasons.join('\n  - '));
+      process.exit(1);
+    }
+    console.log('✅ Accessibility Quality Gate PASSED.');
+  }
 }
 

@@ -1,0 +1,484 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "TestAxeCore (axe-core + Playwright)",
+          "informationUri": "https://github.com/SolomonJesurathinam/TestAxeCore",
+          "rules": [
+            {
+              "id": "color-contrast",
+              "name": "color-contrast",
+              "shortDescription": {
+                "text": "Elements must meet minimum color contrast ratio thresholds"
+              },
+              "fullDescription": {
+                "text": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+              },
+              "helpUri": "https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=playwright",
+              "properties": {
+                "tags": [
+                  "cat.color",
+                  "wcag2aa",
+                  "wcag143",
+                  "TTv5",
+                  "TT13.c",
+                  "EN-301-549",
+                  "EN-9.1.4.3",
+                  "ACT",
+                  "RGAAv4",
+                  "RGAA-3.2.1"
+                ],
+                "impact": "serious"
+              }
+            },
+            {
+              "id": "image-alt",
+              "name": "image-alt",
+              "shortDescription": {
+                "text": "Images must have alternative text"
+              },
+              "fullDescription": {
+                "text": "Ensure <img> elements have alternative text or a role of none or presentation"
+              },
+              "helpUri": "https://dequeuniversity.com/rules/axe/4.13/image-alt?application=playwright",
+              "properties": {
+                "tags": [
+                  "cat.text-alternatives",
+                  "wcag2a",
+                  "wcag111",
+                  "section508",
+                  "section508.22.a",
+                  "TTv5",
+                  "TT7.a",
+                  "TT7.b",
+                  "EN-301-549",
+                  "EN-9.1.1.1",
+                  "ACT",
+                  "RGAAv4",
+                  "RGAA-1.1.1"
+                ],
+                "impact": "critical"
+              }
+            },
+            {
+              "id": "aria-dialog-name",
+              "name": "aria-dialog-name",
+              "shortDescription": {
+                "text": "ARIA dialog and alertdialog nodes should have an accessible name"
+              },
+              "fullDescription": {
+                "text": "Ensure every ARIA dialog and alertdialog node has an accessible name"
+              },
+              "helpUri": "https://dequeuniversity.com/rules/axe/4.13/aria-dialog-name?application=playwright",
+              "properties": {
+                "tags": [
+                  "cat.aria",
+                  "best-practice"
+                ],
+                "impact": "serious"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "color-contrast",
+          "level": "error",
+          "message": {
+            "text": "Elements must meet minimum color contrast ratio thresholds — Target: div[data-testid=\"chocolate-cake\"] > .Recipes__card-content > table > tbody > tr:nth-child(3) > .Beginner | Fix any of the following: Element has insufficient color contrast of 2.17 (foreground color: #76bf98, background color: #ffffff, font size: 13.5pt (18px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "broken-workshop.dequelabs.com/"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "div[data-testid=\"chocolate-cake\"] > .Recipes__card-content > table > tbody > tr:nth-child(3) > .Beginner",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "impact": "serious",
+            "scans": [
+              "Scan 1 (Main Page)"
+            ],
+            "occurrences": 1,
+            "screenshot": "screenshots/scan-1-main-page-color-contrast-node1.png"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "level": "error",
+          "message": {
+            "text": "Elements must meet minimum color contrast ratio thresholds — Target: div[data-testid=\"moms-spaghetti\"] > .Recipes__card-content > table > tbody > tr:nth-child(3) > .Beginner | Fix any of the following: Element has insufficient color contrast of 2.17 (foreground color: #76bf98, background color: #ffffff, font size: 13.5pt (18px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "broken-workshop.dequelabs.com/"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "div[data-testid=\"moms-spaghetti\"] > .Recipes__card-content > table > tbody > tr:nth-child(3) > .Beginner",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "impact": "serious",
+            "scans": [
+              "Scan 1 (Main Page)"
+            ],
+            "occurrences": 1,
+            "screenshot": "screenshots/scan-1-main-page-color-contrast-node2.png"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "level": "error",
+          "message": {
+            "text": "Elements must meet minimum color contrast ratio thresholds — Target: div[data-testid=\"chocolate-cake\"] > .Recipes__card-content > table > tbody > tr:nth-child(3) > .Beginner | Fix any of the following: Element has insufficient color contrast of 2.17 (foreground color: #76bf98, background color: #ffffff, font size: 13.5pt (18px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "broken-workshop.dequelabs.com/"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "div[data-testid=\"chocolate-cake\"] > .Recipes__card-content > table > tbody > tr:nth-child(3) > .Beginner",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "impact": "serious",
+            "scans": [
+              "Scan 2 (Edit Modal)",
+              "Scan 3 (View Modal)"
+            ],
+            "occurrences": 2,
+            "screenshot": "screenshots/scan-2-edit-modal-color-contrast-node1.png"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "level": "error",
+          "message": {
+            "text": "Elements must meet minimum color contrast ratio thresholds — Target: div[data-testid=\"moms-spaghetti\"] > .Recipes__card-content > table > tbody > tr:nth-child(3) > .Beginner | Fix any of the following: Element has insufficient color contrast of 2.17 (foreground color: #76bf98, background color: #ffffff, font size: 13.5pt (18px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "broken-workshop.dequelabs.com/"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "div[data-testid=\"moms-spaghetti\"] > .Recipes__card-content > table > tbody > tr:nth-child(3) > .Beginner",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "impact": "serious",
+            "scans": [
+              "Scan 2 (Edit Modal)",
+              "Scan 3 (View Modal)"
+            ],
+            "occurrences": 2,
+            "screenshot": "screenshots/scan-2-edit-modal-color-contrast-node2.png"
+          }
+        },
+        {
+          "ruleId": "image-alt",
+          "level": "error",
+          "message": {
+            "text": "Images must have alternative text — Target: img[src$=\"cake.png\"] | Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "broken-workshop.dequelabs.com/"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "img[src$=\"cake.png\"]",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "impact": "critical",
+            "scans": [
+              "Scan 1 (Main Page)"
+            ],
+            "occurrences": 1,
+            "screenshot": "screenshots/scan-1-main-page-image-alt-node1.png"
+          }
+        },
+        {
+          "ruleId": "image-alt",
+          "level": "error",
+          "message": {
+            "text": "Images must have alternative text — Target: img[src$=\"spaget.png\"] | Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "broken-workshop.dequelabs.com/"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "img[src$=\"spaget.png\"]",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "impact": "critical",
+            "scans": [
+              "Scan 1 (Main Page)"
+            ],
+            "occurrences": 1,
+            "screenshot": "screenshots/scan-1-main-page-image-alt-node2.png"
+          }
+        },
+        {
+          "ruleId": "image-alt",
+          "level": "error",
+          "message": {
+            "text": "Images must have alternative text — Target: img[src$=\"steak.png\"] | Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "broken-workshop.dequelabs.com/"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "img[src$=\"steak.png\"]",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "impact": "critical",
+            "scans": [
+              "Scan 1 (Main Page)"
+            ],
+            "occurrences": 1,
+            "screenshot": "screenshots/scan-1-main-page-image-alt-node3.png"
+          }
+        },
+        {
+          "ruleId": "image-alt",
+          "level": "error",
+          "message": {
+            "text": "Images must have alternative text — Target: img[src$=\"burger.png\"] | Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "broken-workshop.dequelabs.com/"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "img[src$=\"burger.png\"]",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "impact": "critical",
+            "scans": [
+              "Scan 1 (Main Page)"
+            ],
+            "occurrences": 1,
+            "screenshot": "screenshots/scan-1-main-page-image-alt-node4.png"
+          }
+        },
+        {
+          "ruleId": "image-alt",
+          "level": "error",
+          "message": {
+            "text": "Images must have alternative text — Target: img[src$=\"grilled_cheese.png\"] | Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "broken-workshop.dequelabs.com/"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "img[src$=\"grilled_cheese.png\"]",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "impact": "critical",
+            "scans": [
+              "Scan 1 (Main Page)"
+            ],
+            "occurrences": 1,
+            "screenshot": "screenshots/scan-1-main-page-image-alt-node5.png"
+          }
+        },
+        {
+          "ruleId": "image-alt",
+          "level": "error",
+          "message": {
+            "text": "Images must have alternative text — Target: img[src$=\"lemon_bar.png\"] | Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "broken-workshop.dequelabs.com/"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "img[src$=\"lemon_bar.png\"]",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "impact": "critical",
+            "scans": [
+              "Scan 1 (Main Page)"
+            ],
+            "occurrences": 1,
+            "screenshot": "screenshots/scan-1-main-page-image-alt-node6.png"
+          }
+        },
+        {
+          "ruleId": "image-alt",
+          "level": "error",
+          "message": {
+            "text": "Images must have alternative text — Target: img[src$=\"kale_salad.png\"] | Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "broken-workshop.dequelabs.com/"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "img[src$=\"kale_salad.png\"]",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "impact": "critical",
+            "scans": [
+              "Scan 1 (Main Page)"
+            ],
+            "occurrences": 1,
+            "screenshot": "screenshots/scan-1-main-page-image-alt-node7.png"
+          }
+        },
+        {
+          "ruleId": "image-alt",
+          "level": "error",
+          "message": {
+            "text": "Images must have alternative text — Target: img[src$=\"trail_mix.png\"] | Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "broken-workshop.dequelabs.com/"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "img[src$=\"trail_mix.png\"]",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "impact": "critical",
+            "scans": [
+              "Scan 1 (Main Page)"
+            ],
+            "occurrences": 1,
+            "screenshot": "screenshots/scan-1-main-page-image-alt-node8.png"
+          }
+        },
+        {
+          "ruleId": "aria-dialog-name",
+          "level": "error",
+          "message": {
+            "text": "ARIA dialog and alertdialog nodes should have an accessible name — Target: .dqpl-modal | Fix any of the following: aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "broken-workshop.dequelabs.com/"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": ".dqpl-modal",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "impact": "serious",
+            "scans": [
+              "Scan 2 (Edit Modal)",
+              "Scan 3 (View Modal)"
+            ],
+            "occurrences": 2,
+            "screenshot": null
+          }
+        }
+      ]
+    }
+  ]
+}
